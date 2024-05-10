@@ -38,7 +38,7 @@ def time_now():
 
 
 @app.route('/get_time/future')
-def test_function5():
+def time_after_one_hour():
     date = (datetime.datetime.now() + datetime.timedelta(hours=1)).time() 
     current_time_after_hour = date.strftime("%H:%M:%S")
     return 'Точное время через час будет {}'.format(current_time_after_hour)
