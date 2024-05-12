@@ -9,16 +9,8 @@ BOOK_FILE = os.path.join(BASE_DIR, 'war_and_peace.txt')
 
 app = Flask(__name__)
 
-cars = ['Chevrolet', 'Renault', 'Ford', 'Lada']
-cats = ['корниш-рекс', 'русская голубая', 'шотландская вислоухая', 'мейн-кун', 'манчкин']
-# TODO сделайте эти переменные константами (имя констант пишется прописными буквами, а располагаются константы в начале
-#  модуля, сразу после импортов)
-
-with open(BOOK_FILE, encoding='utf-8') as book:
-    text = book.read()
-    words = re.findall(r'\b\w+\b', text)
-# TODO основной код программы должен располагаться после определения всех функций
-
+CARS = ['Chevrolet', 'Renault', 'Ford', 'Lada']
+CATS = ['корниш-рекс', 'русская голубая', 'шотландская вислоухая', 'мейн-кун', 'манчкин']
 
 @app.route('/hello_world')
 def hello_world():
@@ -27,12 +19,12 @@ def hello_world():
 
 @app.route('/cars')
 def print_cars():
-    return ', '.join(cars)
+    return ', '.join(CARS)
 
 
 @app.route('/cats')
 def random_cat():
-    return random.choice(cats)
+    return random.choice(CARS)
 
 
 @app.route('/get_time/now')
@@ -59,8 +51,10 @@ def counter():
     counter.visits += 1
     return '{}'.format(counter.visits)
 
+
 counter.visits = 0
-
-
+with open(BOOK_FILE, encoding='utf-8') as book:
+    text = book.read()
+    words = re.findall(r'\b\w+\b', text)
 if __name__ == '__main__':
     app.run(debug=True)
