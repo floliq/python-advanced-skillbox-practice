@@ -1,0 +1,4 @@
+total 8
+-rw-rw-r-- 1 vboxuser vboxuser  571 мая 13 16:08 get_mean_size.py
+-rw-rw-r-- 1 vboxuser vboxuser    0 мая 14 12:19 ls.txt
+-rw-rw-r-- 1 vboxuser vboxuser 2956 мая 12 20:12 README.md

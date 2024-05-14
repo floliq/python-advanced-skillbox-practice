@@ -10,7 +10,7 @@ def get_mean_size(ls_output: str) -> float:
         count += 1
         values = line.split()
         sum_size += int(values[4])
-    return sum_size / count
+    return int(sum_size / count)
 
 
 if __name__ == '__main__':
