@@ -53,8 +53,9 @@ def counter():
 
 
 counter.visits = 0
-with open(BOOK_FILE, encoding='utf-8') as book:
-    text = book.read()
-    words = re.findall(r'\b\w+\b', text)
+
 if __name__ == '__main__':
+    with open(BOOK_FILE, encoding='utf-8') as book:
+        text = book.read()
+        words = re.findall(r'\b\w+\b', text)
     app.run(debug=True)
