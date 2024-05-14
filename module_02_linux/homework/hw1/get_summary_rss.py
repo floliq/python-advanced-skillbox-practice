@@ -1,24 +1,29 @@
-"""
-С помощью команды ps можно посмотреть список запущенных процессов.
-С флагами aux эта команда выведет информацию обо всех процессах, запущенных в системе.
+import os
 
-Запустите эту команду и сохраните выданный результат в файл:
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+OUTPUT_FILE = os.path.join(BASE_DIR, 'output_file.txt')
 
-$ ps aux > output_file.txt
 
-Столбец RSS показывает информацию о потребляемой памяти в байтах.
-
-Напишите функцию get_summary_rss, которая на вход принимает путь до файла с результатом выполнения команды ps aux,
-а возвращает суммарный объём потребляемой памяти в человекочитаемом формате.
-Это означает, что ответ надо перевести в байты, килобайты, мегабайты и так далее.
-"""
+def get_size_file(size: int):
+    units = ['Б', 'КБ', 'МБ', 'ГБ', 'ТБ']
+    for unit in units:
+        if size < 1024:
+            return f'{size} {unit}'
+        size //= 1024
 
 
 def get_summary_rss(ps_output_file_path: str) -> str:
-    ...
+    sum_size = 0
+    with open(ps_output_file_path, 'r') as file:
+        lines = file.readlines()[1:]
+    for line in lines:
+        columns = line.split()
+        sum_size += int(columns[5])
+    sum_size = get_size_file(sum_size)
+    return f'Объем потребляемой памяти {sum_size}'
 
 
 if __name__ == '__main__':
-    path: str = 'PATH_TO_OUTPUT_FILE'
+    path: str = OUTPUT_FILE
     summary_rss: str = get_summary_rss(path)
     print(summary_rss)
