@@ -35,3 +35,4 @@ class TestPerson(unittest.TestCase):
 
     def test_is_homeless(self):
         self.assertTrue(self.person.is_homeless() is not None)
+        # TODO проверьте оба состояния

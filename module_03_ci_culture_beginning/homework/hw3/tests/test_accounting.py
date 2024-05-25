@@ -1,6 +1,6 @@
 import unittest
-from module_03_ci_culture_beginning.homework.hw3.accounting import app
-from module_03_ci_culture_beginning.homework.hw3.accounting import storage
+from python_advanced.module_03_ci_culture_beginning.homework.hw3.accounting import app
+from python_advanced.module_03_ci_culture_beginning.homework.hw3.accounting import storage
 
 
 class TestAccountingAdd(unittest.TestCase):
@@ -10,7 +10,12 @@ class TestAccountingAdd(unittest.TestCase):
         app.config['DEBUG'] = False
         self.app = app.test_client()
         self.base_url = '/add/'
-        storage.update()
+        storage.update()  # todo Чего хотели достичь? Метод update это добавление/изменение записей, а в таком виде
+                          #  вызов не имеет смысла. Есть смысл сделать тут либо очистку (чтобы быть увереным, что перед
+                          #  каждым тестом storage пуст), либо обновлять словарь тестовыми записями, которые будут
+                          #  участвовать в тестах
+        # TODO заведите self.storage и присвойте ему импортированное хранилище, это будет не копия (данные передаются
+        #  по-ссылке) просто в тестах удобнее использовать именно атрибут
 
     def test_add_correct_data(self):
         date = '20240101'
