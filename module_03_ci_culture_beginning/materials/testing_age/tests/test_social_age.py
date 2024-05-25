@@ -13,9 +13,4 @@ class TestSocialAge(unittest.TestCase):
     def test_cannot_pass_str_as_age(self):
         age = 'old'
         with self.assertRaises(ValueError):
-<<<<<<< HEAD
             get_social_status(age)
-
-=======
-            get_social_status(age)
->>>>>>> 44b575d789c85ca9c6399cf477e2f014881fbcf4

@@ -42,11 +42,11 @@ class TestDecode(unittest.TestCase):
         expected = 'a'
         with self.subTest(cypher=cypher):
             result = decrypt(cypher)
-            self.assertTrue(cypher, expected)
+            self.assertTrue(result, expected)
 
     def test_numbers(self):
         cypher = '1..2.3'
         expected = '23'
         with self.subTest(cypher=cypher):
             result = decrypt(cypher)
-            self.assertTrue(cypher, expected)
+            self.assertTrue(result, expected)

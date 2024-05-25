@@ -12,9 +12,6 @@ class TestAccountingAdd(unittest.TestCase):
         self.base_url = '/add/'
         storage.update()
 
-    def check_valid_date(self):
-        pass
-
     def test_add_correct_data(self):
         date = '20240101'
         year = int(date[:4])

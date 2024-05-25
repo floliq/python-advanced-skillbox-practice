@@ -31,4 +31,13 @@ def set_address(self, address: str) -> None:
     self.address = address
 ```
 
++ Метод проверки бездомности, изменения в docstring
+```python
+def is_homeless(self) -> bool:
+    '''
+    Метод проверки бездомности
+    '''
+    return self.address is None
+```
+
 >> **Можно упростить код геттерами и сеттерами и использовать инкапсуляцию**
