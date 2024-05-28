@@ -33,6 +33,8 @@ class TestPerson(unittest.TestCase):
         except Exception as exp:
             self.assertRaises(type(exp))
 
-    def test_is_homeless(self):
+    def test_is_not_homeless(self):
         self.assertTrue(self.person.is_homeless() is not None)
-        # TODO проверьте оба состояния
+
+    def test_is_homeless(self):
+        self.assertFalse(self.person.is_homeless() is None)

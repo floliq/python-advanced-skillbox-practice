@@ -1,6 +1,6 @@
 import unittest
-from python_advanced.module_03_ci_culture_beginning.homework.hw3.accounting import app
-from python_advanced.module_03_ci_culture_beginning.homework.hw3.accounting import storage
+from module_03_ci_culture_beginning.homework.hw3.accounting import app
+from module_03_ci_culture_beginning.homework.hw3.accounting import storage
 
 
 class TestAccountingAdd(unittest.TestCase):
@@ -10,23 +10,18 @@ class TestAccountingAdd(unittest.TestCase):
         app.config['DEBUG'] = False
         self.app = app.test_client()
         self.base_url = '/add/'
-        storage.update()  # todo Чего хотели достичь? Метод update это добавление/изменение записей, а в таком виде
-                          #  вызов не имеет смысла. Есть смысл сделать тут либо очистку (чтобы быть увереным, что перед
-                          #  каждым тестом storage пуст), либо обновлять словарь тестовыми записями, которые будут
-                          #  участвовать в тестах
-        # TODO заведите self.storage и присвойте ему импортированное хранилище, это будет не копия (данные передаются
-        #  по-ссылке) просто в тестах удобнее использовать именно атрибут
+        self.storage = storage
 
     def test_add_correct_data(self):
         date = '20240101'
         year = int(date[:4])
         month = int(date[4:6])
         money = 100
-        storage.setdefault(year, {}).setdefault(month, 0)
-        storage[year][month] += money
+        self.storage.setdefault(year, {}).setdefault(month, 0)
+        self.storage[year][month] += money
         response = self.app.get(f'{self.base_url}{date}/{money}')
         response_text = response.data.decode()
-        self.assertTrue(str(storage) in response_text)
+        self.assertTrue(str(self.storage) in response_text)
         self.assertTrue('200' in response_text)
 
     def test_add_invalid_date_format(self):
