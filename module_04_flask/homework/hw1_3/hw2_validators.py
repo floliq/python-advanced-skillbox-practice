@@ -16,6 +16,8 @@ def number_length(min: int, max: int, message: Optional[str] = None):
     def _number_length(form: FlaskForm, field: Field):
         data = field.data
         if data < min or data > max:
+        # TODO Согласно заданию, имелась ввиду проверка разрядности числа, а не его значения. Пример: число один миллион
+        #  это семиразрядное число, указать в валидаторе число 7 намного удобнее, согласитесь?
             raise ValidationError(message=message)
     return _number_length
 

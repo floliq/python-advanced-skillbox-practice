@@ -28,6 +28,9 @@ def ps() -> str:
         return 'Something went wrong', 500
     output = result.stdout.decode()
     return string.Template("<pre>${output}</pre>").substitute(output=output)
+# TODO для корректного отображения текста в формате html надо заменять символы <, >, и ", используйте встроенный
+#  пакет html, функцию escape, иначе текст может отображаться не так как вы ожидаете, например часть текста
+#  отбрасывается или зачеркиваться т.д.
 
 
 if __name__ == "__main__":
