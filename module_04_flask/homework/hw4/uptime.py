@@ -7,12 +7,18 @@
 
 from flask import Flask
 
+import subprocess
+
 app = Flask(__name__)
 
 
 @app.route("/uptime", methods=['GET'])
 def uptime() -> str:
-    ...
+    result = subprocess.check_output('uptime -p', shell=True).decode('utf-8')
+    uptime_data = result.split(' ')
+    uptime_data = uptime_data[1:]
+    result = ' '.join(uptime_data)
+    return f'Current uptime is {result}'
 
 
 if __name__ == '__main__':
