@@ -14,4 +14,3 @@ class TestSocialAge(unittest.TestCase):
         age = 'old'
         with self.assertRaises(ValueError):
             get_social_status(age)
-
