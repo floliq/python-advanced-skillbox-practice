@@ -13,6 +13,7 @@ from typing import List
 import shlex
 import subprocess
 import string
+import html
 
 app = Flask(__name__)
 
@@ -27,10 +28,10 @@ def ps() -> str:
     if result.returncode != 0:
         return 'Something went wrong', 500
     output = result.stdout.decode()
-    return string.Template("<pre>${output}</pre>").substitute(output=output)
-# TODO для корректного отображения текста в формате html надо заменять символы <, >, и ", используйте встроенный
-#  пакет html, функцию escape, иначе текст может отображаться не так как вы ожидаете, например часть текста
-#  отбрасывается или зачеркиваться т.д.
+    template = string.Template("<pre>${output}</pre>")
+    escaped_output = html.escape(output)
+    final_output = template.substitute(output=escaped_output)
+    return final_output
 
 
 if __name__ == "__main__":
