@@ -18,10 +18,32 @@
 и возвращает список слов английского языка, которые можно получить из этой последовательности цифр.
 """
 from typing import List
+import re
+
+with open("/usr/share/dict/words") as file:
+    word_list = [word.strip() for word in file.readlines()]
 
 
-def my_t9(input_numbers: str) -> List[str]:
-    ...
+def my_t9(digits: str) -> List[str]:
+    digit_letters = {'2': 'abc', '3': 'def', '4': 'ghi', '5': 'jkl', '6': 'mno', '7': 'pqrs', '8': 'tuv', '9': 'wxyz'}
+
+    def find_words(combination, remaining_digits):
+        if len(remaining_digits) == 0:
+            if combination in word_list:
+                return [combination]
+            else:
+                return []
+        current_digit = remaining_digits[0]
+        letters = digit_letters[current_digit]
+        words = []
+        for letter in letters:
+            new_combination = combination + letter
+            words += find_words(new_combination, remaining_digits[1:])
+        return words
+
+    digits = re.sub('[^2-9]', '', digits)
+    result = find_words('', digits)
+    return result
 
 
 if __name__ == '__main__':

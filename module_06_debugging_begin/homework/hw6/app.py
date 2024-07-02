@@ -31,5 +31,14 @@ def index():
     return 'Главная страница'
 
 
+@app.errorhandler(404)
+def handle_exception(e: 404):
+    links = []
+    for rule in app.url_map.iter_rules():
+        url = "http://localhost:5000" + str(rule.rule)
+        links.append(f"<a href='{url}'>{url}</a>")
+    return f"Данная страница не найдена. Вы можете перейти по следующим ссылкам:<br> {'<br>'.join(links[1:])}", 404
+
+
 if __name__ == '__main__':
     app.run(debug=True)
