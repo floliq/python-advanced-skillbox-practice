@@ -18,6 +18,7 @@ def restore_tree(path_to_log_file: str) -> BinaryTreeNode:
 import itertools
 import logging
 import random
+import re
 from collections import deque
 from dataclasses import dataclass
 from typing import Optional
@@ -71,33 +72,44 @@ def get_tree(max_depth: int, level: int = 1) -> Optional[BinaryTreeNode]:
 
 
 def restore_tree(path_to_log_file: str) -> BinaryTreeNode:
+    tree = {}
+    node_num = None
+    node_left = None
+    node_right = None
     with open(path_to_log_file, 'r') as file:
-        file_list = file.readlines()
-        root_num = int(file_list[0][30:36])
-        root = BinaryTreeNode(val=root_num, left=None, right=None)
-        tree = {}
-        node_num = None
-        node_left = None
-        node_right = None
-        for line in file_list:
-            if line.startswith("INFO"):
-                node_num = int(line[30:36])
-                tree[node_num] = BinaryTreeNode(root_num)
+        for (index, line) in enumerate(file.readlines()):
+            if index == 0:
+                root_num = int(re.findall(r'\d+', line)[0])
+                node_num = root_num
+                root = BinaryTreeNode(val=root_num, left=None, right=None)
+            elif line.startswith("INFO"):
+                node_num = int(re.findall(r'\d+', line)[0])
+                node_left = None
+                node_right = None
+                tree[node_num] = BinaryTreeNode(node_num, left=None, right=None)
             elif line.startswith("DEBUG") and "left" in line:
-                node_left = int(line[73:79])
+                node_left = int(re.findall(r'\d+', line)[1])
                 tree[node_num] = BinaryTreeNode(
                     val=node_num,
                     left=BinaryTreeNode(node_left),
                     right=None
                 )
             elif line.startswith("DEBUG") and "right" in line:
-                node_right = int(line[74:80])
-                tree[node_num] = BinaryTreeNode(
-                    val=node_num,
-                    left=BinaryTreeNode(node_left),
-                    right=BinaryTreeNode(node_right)
-                )
-    print(f"узел {tree[node_num]}, левый потомок {tree[node_num].left}, правый потомок {tree[node_num].right}")
+                node_right = int(re.findall(r'\d+', line)[1])
+                if tree[node_num].left:
+                    tree[node_num] = BinaryTreeNode(
+                        val=node_num,
+                        left=BinaryTreeNode(node_left),
+                        right=BinaryTreeNode(node_right)
+                    )
+                else:
+                    tree[node_num] = BinaryTreeNode(
+                        val=node_num,
+                        left=None,
+                        right=BinaryTreeNode(node_right)
+                    )
+    for num, node in tree.items():
+        print(f"узел {tree[num]}, левый потомок {tree[num].left}, правый потомок {tree[num].right}")
     return root
 
 

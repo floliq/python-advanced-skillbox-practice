@@ -108,4 +108,4 @@ INFO:Visiting <BinaryTreeNode[396968]>
 INFO:Visiting <BinaryTreeNode[396969]>
 INFO:Visiting <BinaryTreeNode[396971]>
 INFO:Visiting <BinaryTreeNode[396972]>
-INFO:Visiting <BinaryTreeNode[396975]>
+INFO:Visiting <BinaryTreeNode[396975]>INFO:Visiting {1: <BinaryTreeNode[1]>, 2: <BinaryTreeNode[2]>, 4: <BinaryTreeNode[4]>, 3: <BinaryTreeNode[3]>}
