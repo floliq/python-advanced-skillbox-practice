@@ -9,10 +9,10 @@ from types import TracebackType
 
 class BlockErrors:
     def __init__(self, errors: Collection) -> None:
-        ...
+        self.errors = errors
 
-    def __enter__(self) -> None:
-        ...
+    def __enter__(self) -> Collection:
+        return self.errors
 
     def __exit__(
             self,
@@ -20,4 +20,6 @@ class BlockErrors:
             exc_val: BaseException | None,
             exc_tb: TracebackType | None
     ) -> Literal[True] | None:
-        ...
+        for err in self.errors:
+            if err == exc_type or err == BaseException or err == Exception:
+                return True
