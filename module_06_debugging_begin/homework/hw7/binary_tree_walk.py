@@ -73,58 +73,22 @@ def get_tree(max_depth: int, level: int = 1) -> Optional[BinaryTreeNode]:
 
 def restore_tree(path_to_log_file: str) -> BinaryTreeNode:
     tree = {}
-    node_num = None
-    node_left = None
-    node_right = None
     with open(path_to_log_file, 'r') as file:
         for (index, line) in enumerate(file.readlines()):
-            if index == 0:
-                root_num = int(re.findall(r'\d+', line)[0])
-                node_num = root_num
-                root = BinaryTreeNode(val=root_num, left=None, right=None)
-            elif line.startswith("INFO"):
-                node_num = int(re.findall(r'\d+', line)[0])
-                node_left = None
-                node_right = None
-                tree[node_num] = BinaryTreeNode(node_num, left=None, right=None)
-            elif line.startswith("DEBUG") and "left" in line:
-                node_left = int(re.findall(r'\d+', line)[1])
-                tree[node_num] = BinaryTreeNode(
-                    val=node_num,
-                    left=BinaryTreeNode(node_left),
-                    right=None
-                )
-            elif line.startswith("DEBUG") and "right" in line:
-                node_right = int(re.findall(r'\d+', line)[1])
-                if tree[node_num].left:
-                    tree[node_num] = BinaryTreeNode(
-                        val=node_num,
-                        left=BinaryTreeNode(node_left),
-                        right=BinaryTreeNode(node_right)
-                    )
-                else:
-                    tree[node_num] = BinaryTreeNode(
-                        val=node_num,
-                        left=None,
-                        right=BinaryTreeNode(node_right)
-                    )
+            root_nums = re.findall(r'\d+', line)
+            root_num = int(root_nums[0])
+            if line.startswith('INFO'):
+                tree[root_num] = BinaryTreeNode(val=root_num, left=None, right=None)
+            elif 'left' in line:
+                left_num = int(root_nums[1])
+                tree[root_num].left = BinaryTreeNode(val=left_num, left=None, right=None)
+            elif 'right' in line:
+                right_num = int(root_nums[1])
+                tree[root_num].right = BinaryTreeNode(val=right_num, left=None, right=None)
     for num, node in tree.items():
         print(f"узел {tree[num]}, левый потомок {tree[num].left}, правый потомок {tree[num].right}")
-    return root
-# TODO Решение ошибочное и немного переусложнённое, перед созданием каждой новой "ноды" надо проверять - возможно ранее
-#  её уже создавали, и в последнем случае именно её надо использовать, а не создавать новую.
-#  Надо последовательно читая строки лога воссоздавать бинарное дерево в памяти компьютера (то есть создать нужное
-#  количество узлов - объектов класса BinaryTreeNode, связанных друг с другом соответствующим образом). Возможно
-#  понадобится освежить в памяти или ознакомиться с теорией бинарных деревьев - очень много материала на эту тему есть
-#  в сети. Также для решения удобно использовать тот факт что все ноды имею уникальные значения (атрибут val) -
-#  создайте словарь с ключом val и значением - самим объектом ноды  - это значительно упростит решение.
-# TODO Подсказка: достаточно цикла и одного условного оператора из трех веток: if..elif..elif. В теле цикла первым делом
-#  парсим строку и находим все числа, далее, условным оператором проверяем:
-#  - если текущая строка содержит INFO и нода с первым числом из строки ранее ещё не создавалась, то добавляем в tree
-#  новую ноду
-#  - иначе если в строке есть подстрока left, то создаем новую ноду для второго числа из строки, добавляем её в tree
-#  и  атрибуту left объекта ноды со значением первого числа из текущей строки присваиваем созданную ноду
-#  - иначе если в строке находится подстрока right, то всё аналогично предыдущему пункту
+    root_key = next(iter(tree))
+    return tree[root_key]
 
 
 if __name__ == "__main__":
@@ -136,4 +100,4 @@ if __name__ == "__main__":
 
     # root = get_tree(7)
     # walk(root)
-    print(restore_tree('walk_log_3.txt'))
+    print(restore_tree('walk_log_1.txt'))
