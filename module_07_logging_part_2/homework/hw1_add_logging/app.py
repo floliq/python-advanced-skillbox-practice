@@ -2,7 +2,7 @@ import sys
 import logging
 from utils import string_to_operator
 
-logger = logging.getLogger('app')
+logger = logging.getLogger("app")
 logging.basicConfig(level=logging.DEBUG)
 
 
@@ -33,6 +33,6 @@ def calc(args):
     logger.info(f"{num_1} {operator} {num_2} = {result}")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     # calc(sys.argv[1:])
-    calc('2+3')
+    calc("2+3")

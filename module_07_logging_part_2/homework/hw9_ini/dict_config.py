@@ -6,47 +6,39 @@ dict_config = {
     "formatters": {
         "consoleFormatter": {
             "format": "%(levelname)s - %(message)s",
-            "datefmt": "%Y-%m-%dT%H:%M:%S%Z"
+            "datefmt": "%Y-%m-%dT%H:%M:%S%Z",
         },
         "fileFormatter": {
             "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
-            "datefmt": "%Y-%m-%dT%H:%M:%S%Z"
-        }
+            "datefmt": "%Y-%m-%dT%H:%M:%S%Z",
+        },
     },
     "handlers": {
         "consoleHandler": {
             "class": "logging.StreamHandler",
             "level": "WARNING",
             "formatter": "consoleFormatter",
-            "stream": "ext://sys.stdout"
+            "stream": "ext://sys.stdout",
         },
         "fileHandler": {
             "class": "logging.FileHandler",
             "level": "DEBUG",
             "formatter": "fileFormatter",
-            "filename": "logfile.log"
-        }
+            "filename": "logfile.log",
+        },
     },
     "loggers": {
-        "root": {
-            "level": "DEBUG",
-            "handlers": ["consoleHandler"]
-        },
+        "root": {"level": "DEBUG", "handlers": ["consoleHandler"]},
         "appLogger": {
             "level": "DEBUG",
             "handlers": ["consoleHandler", "fileHandler"],
             "qualname": "appLogger",
-            "propagate": False
-        }
-    }
+            "propagate": False,
+        },
+    },
 }
 
 logging.config.dictConfig(dict_config)
 app_logger = logging.getLogger("appLogger")
 
-app_logger.info('test')
-
-
-
-
-
+app_logger.info("test")

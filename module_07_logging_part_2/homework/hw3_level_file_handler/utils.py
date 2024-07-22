@@ -4,7 +4,7 @@ from typing import Union, Callable
 from operator import sub, mul, truediv, add
 from logger_helper import get_logger
 
-logger = get_logger('utils')
+logger = get_logger("utils")
 # logger.setLevel('DEBUG')
 # custom_handler = logging.StreamHandler(stream=sys.stdout)
 # logger.addHandler(custom_handler)
@@ -12,10 +12,10 @@ logger = get_logger('utils')
 # custom_handler.setFormatter(formatter)
 
 OPERATORS = {
-    '+': add,
-    '-': sub,
-    '*': mul,
-    '/': truediv,
+    "+": add,
+    "-": sub,
+    "*": mul,
+    "/": truediv,
 }
 
 Numeric = Union[int, float]
@@ -31,7 +31,7 @@ def string_to_operator(value: str) -> Callable[[Numeric, Numeric], Numeric]:
         raise ValueError("wrong operator type")
 
     if value not in OPERATORS:
-        logger.error(f'wrong operator value {value}')
+        logger.error(f"wrong operator value {value}")
         raise ValueError("wrong operator value")
 
     return OPERATORS[value]

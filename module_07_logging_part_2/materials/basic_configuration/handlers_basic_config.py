@@ -20,5 +20,5 @@ def main():
     submodule_logger.debug("Hi there!")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

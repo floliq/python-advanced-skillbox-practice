@@ -4,15 +4,15 @@ import sys
 
 
 class LevelFileHandler(logging.Handler):
-    def __init__(self, file_name, mode='a'):
+    def __init__(self, file_name, mode="a"):
         super().__init__()
         self.file_name = file_name
         self.mode = mode
 
     def emit(self, record: logging.LogRecord):
         message = self.format(record)
-        with open(f'calc_{record.levelname.lower()}.log', mode=self.mode) as file:
-            file.write(f'{message}\n')
+        with open(f"calc_{record.levelname.lower()}.log", mode=self.mode) as file:
+            file.write(f"{message}\n")
 
 
 class ACIIFilter(logging.Filter):
@@ -42,27 +42,27 @@ dict_config = {
     "disable_existing_loggers": False,
     "formatters": {
         "base": {
-           "format": "%(levelname)s | %(name)s | %(asctime)s | %(lineno)s | %(message)s"
+            "format": "%(levelname)s | %(name)s | %(asctime)s | %(lineno)s | %(message)s"
         }
     },
-    "filters": {
-        "ascii": {
-            "()": ACIIFilter
-        }
-    },
+    "filters": {"ascii": {"()": ACIIFilter}},
     "handlers": {
         "console": {
             "class": "logging.StreamHandler",
             "level": "DEBUG",
             "formatter": "base",
-            "filters": ["ascii", ]
+            "filters": [
+                "ascii",
+            ],
         },
         "levelfile": {
-            "()":  LevelFileHandler,
+            "()": LevelFileHandler,
             "level": "DEBUG",
             "formatter": "base",
             "file_name": "calc_info.log",
-            "filters": ["ascii", ]
+            "filters": [
+                "ascii",
+            ],
         },
         "utils": {
             "class": "logging.handlers.TimedRotatingFileHandler",
@@ -72,8 +72,10 @@ dict_config = {
             "level": "INFO",
             "formatter": "base",
             "filename": "utils.log",
-            "filters": ["ascii", ]
-        }
+            "filters": [
+                "ascii",
+            ],
+        },
     },
     "loggers": {
         "app": {
@@ -84,7 +86,5 @@ dict_config = {
             "level": "DEBUG",
             "handlers": ["console", "utils"],
         },
-    }
+    },
 }
-
-

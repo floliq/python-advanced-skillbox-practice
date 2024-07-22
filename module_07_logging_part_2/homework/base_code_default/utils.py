@@ -1,13 +1,12 @@
-
 from typing import Union, Callable
 from operator import sub, mul, truediv, add
 
 
 OPERATORS = {
-    '+': add,
-    '-': sub,
-    '*': mul,
-    '/': truediv,
+    "+": add,
+    "-": sub,
+    "*": mul,
+    "/": truediv,
 }
 
 Numeric = Union[int, float]

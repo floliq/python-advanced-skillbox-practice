@@ -1,7 +1,8 @@
 from utils import string_to_operator
 from logger_helper import get_logger
 
-logger = get_logger('app')
+logger = get_logger("app")
+
 
 def calc(args):
     logger.info(f"Arguments: {args}")
@@ -30,6 +31,6 @@ def calc(args):
     logger.info(f"{num_1} {operator} {num_2} = {result}")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     # calc(sys.argv[1:])
-    calc('2+3')
+    calc("2+3")

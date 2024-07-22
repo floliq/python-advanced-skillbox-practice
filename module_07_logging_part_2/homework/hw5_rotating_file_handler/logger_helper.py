@@ -4,15 +4,15 @@ import sys
 
 
 class LevelFileHandler(logging.Handler):
-    def __init__(self, file_name, mode='a'):
+    def __init__(self, file_name, mode="a"):
         super().__init__()
         self.file_name = file_name
         self.mode = mode
 
     def emit(self, record: logging.LogRecord):
         message = self.format(record)
-        with open(f'calc_{record.levelname.lower()}.log', mode=self.mode) as file:
-            file.write(f'{message}\n')
+        with open(f"calc_{record.levelname.lower()}.log", mode=self.mode) as file:
+            file.write(f"{message}\n")
 
 
 def get_logger(name):
@@ -34,20 +34,20 @@ dict_config = {
     "disable_existing_loggers": False,
     "formatters": {
         "base": {
-           "format": "%(levelname)s | %(name)s | %(asctime)s | %(lineno)s | %(message)s"
+            "format": "%(levelname)s | %(name)s | %(asctime)s | %(lineno)s | %(message)s"
         }
     },
     "handlers": {
         "console": {
             "class": "logging.StreamHandler",
             "level": "DEBUG",
-            "formatter": "base"
+            "formatter": "base",
         },
         "levelfile": {
-            "()":  LevelFileHandler,
+            "()": LevelFileHandler,
             "level": "DEBUG",
             "formatter": "base",
-            "file_name": "calc_info.log"
+            "file_name": "calc_info.log",
         },
         "utils": {
             "class": "logging.handlers.TimedRotatingFileHandler",
@@ -56,8 +56,8 @@ dict_config = {
             "backupCount": 2,
             "level": "INFO",
             "formatter": "base",
-            "filename": "utils.log"
-        }
+            "filename": "utils.log",
+        },
     },
     "loggers": {
         "app": {
@@ -68,7 +68,5 @@ dict_config = {
             "level": "DEBUG",
             "handlers": ["console", "utils"],
         },
-    }
+    },
 }
-
-

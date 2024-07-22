@@ -14,7 +14,7 @@ dict_config = {
             "class": "logging.StreamHandler",
             "level": "DEBUG",
             "formatter": "simple",
-            "stream": sys.stdout
+            "stream": sys.stdout,
         },
         "file": {
             "class": "logging.handlers.TimedRotatingFileHandler",
@@ -22,13 +22,13 @@ dict_config = {
             "backupCount": 5,
             "formatter": "simple",
             "level": "ERROR",
-            "filename": "skillbox.log"
-        }
+            "filename": "skillbox.log",
+        },
     },
     "loggers": {
         "skillbox": {
             "level": "DEBUG",
             "handlers": ["screen", "file"],
-         }
+        }
     },
 }

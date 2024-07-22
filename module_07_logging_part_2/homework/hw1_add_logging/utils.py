@@ -2,14 +2,14 @@ import logging
 from typing import Union, Callable
 from operator import sub, mul, truediv, add
 
-logger = logging.getLogger('utils')
+logger = logging.getLogger("utils")
 logging.basicConfig(level=logging.INFO)
 
 OPERATORS = {
-    '+': add,
-    '-': sub,
-    '*': mul,
-    '/': truediv,
+    "+": add,
+    "-": sub,
+    "*": mul,
+    "/": truediv,
 }
 
 Numeric = Union[int, float]
@@ -25,7 +25,7 @@ def string_to_operator(value: str) -> Callable[[Numeric, Numeric], Numeric]:
         raise ValueError("wrong operator type")
 
     if value not in OPERATORS:
-        logger.error(f'wrong operator value {value}')
+        logger.error(f"wrong operator value {value}")
         raise ValueError("wrong operator value")
 
     return OPERATORS[value]
