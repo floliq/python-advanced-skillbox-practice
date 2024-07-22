@@ -2,6 +2,7 @@ import sys
 import logging
 from utils import string_to_operator
 from logger_helper import get_logger
+import logging_tree
 
 logger = get_logger('app')
 
@@ -36,3 +37,6 @@ def calc(args):
 if __name__ == '__main__':
     # calc(sys.argv[1:])
     calc('2+2')
+    logging_tree.printout()
+    with open("logging_tree.txt", "a") as f:
+        f.write(logging_tree.format.build_description())
