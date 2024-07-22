@@ -1,14 +1,8 @@
-import logging
-import sys
 from typing import Union, Callable
 from operator import sub, mul, truediv, add
+from logger_helper import get_logger
 
-logger = logging.getLogger('utils')
-logger.setLevel('DEBUG')
-custom_handler = logging.StreamHandler(stream=sys.stdout)
-logger.addHandler(custom_handler)
-formatter = logging.Formatter(fmt="%(levelname)s | %(name)s | %(asctime)s | %(lineno)s | %(message)s")
-custom_handler.setFormatter(formatter)
+logger = get_logger('utils')
 
 OPERATORS = {
     '+': add,

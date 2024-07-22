@@ -1,14 +1,7 @@
-import sys
-import logging
 from utils import string_to_operator
+from logger_helper import get_logger
 
-logger = logging.getLogger('utils')
-logger.setLevel('DEBUG')
-custom_handler = logging.StreamHandler(stream=sys.stdout)
-logger.addHandler(custom_handler)
-formatter = logging.Formatter(fmt="%(levelname)s | %(name)s | %(asctime)s | %(lineno)s | %(message)s")
-custom_handler.setFormatter(formatter)
-
+logger = get_logger('app')
 
 def calc(args):
     logger.info(f"Arguments: {args}")
