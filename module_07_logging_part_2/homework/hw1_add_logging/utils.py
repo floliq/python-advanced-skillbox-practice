@@ -1,13 +1,15 @@
-
+import logging
 from typing import Union, Callable
 from operator import sub, mul, truediv, add
 
+logger = logging.getLogger("utils")
+logging.basicConfig(level=logging.INFO)
 
 OPERATORS = {
-    '+': add,
-    '-': sub,
-    '*': mul,
-    '/': truediv,
+    "+": add,
+    "-": sub,
+    "*": mul,
+    "/": truediv,
 }
 
 Numeric = Union[int, float]
@@ -19,11 +21,11 @@ def string_to_operator(value: str) -> Callable[[Numeric, Numeric], Numeric]:
     :param value: basic arithmetic function
     """
     if not isinstance(value, str):
-        print("wrong operator type", value)
+        logger.error(f"wrong operator type {value}")
         raise ValueError("wrong operator type")
 
     if value not in OPERATORS:
-        print("wrong operator value", value)
+        logger.error(f"wrong operator value {value}")
         raise ValueError("wrong operator value")
 
     return OPERATORS[value]

@@ -14,7 +14,7 @@ custom_handler.setFormatter(formatter)
 submodule_logger = logging.getLogger("module_logger.submodule_logger")
 submodule_logger.setLevel("DEBUG")
 
-file_handler = logging.FileHandler('applog.log', mode='a')
+file_handler = logging.FileHandler("applog.log", mode="a")
 file_handler.setFormatter(formatter)
 submodule_logger.addHandler(file_handler)
 
@@ -25,5 +25,5 @@ def main():
     submodule_logger.debug("Hi there!")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

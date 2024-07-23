@@ -1,25 +1,20 @@
-
 dict_config = {
     "version": 1,
     "disable_existing_loggers": False,
-    "formatters": {
-        "base": {
-            "format": "%(levelname)s | %(name)s | %(message)s"
-        }
-    },
+    "formatters": {"base": {"format": "%(levelname)s | %(name)s | %(message)s"}},
     "handlers": {
         "console": {
             "class": "logging.StreamHandler",
             "level": "DEBUG",
-            "formatter": "base"
+            "formatter": "base",
         },
         "file": {
             "class": "logging.FileHandler",
             "level": "DEBUG",
             "formatter": "base",
             "filename": "logfile.log",
-            "mode": "a"
-        }
+            "mode": "a",
+        },
     },
     "loggers": {
         "module_logger": {
@@ -28,7 +23,6 @@ dict_config = {
             # "propagate": False,
         }
     },
-
     # "filters": {},
     # "root": {} # == "": {}
 }
