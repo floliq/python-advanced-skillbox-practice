@@ -26,16 +26,23 @@ logger.info('Сообщение')
 """
 
 import logging
+import json
 
 
 class JsonAdapter(logging.LoggerAdapter):
     def process(self, msg, kwargs):
-        new_message = msg
+        new_message = json.dumps(msg, ensure_ascii=False)
         return new_message, kwargs
 
 
 if __name__ == '__main__':
     logger = JsonAdapter(logging.getLogger(__name__))
+    logging.basicConfig(
+        filename='skillbox_json_messages.log',
+        format='{"time": "%(asctime)s", "level": "%(levelname)s", "message", %(message)s}',
+        datefmt='%I:%M:%S',
+        encoding='UTF-8'
+    )
     logger.setLevel(logging.DEBUG)
     logger.info('Сообщение')
     logger.error('Кавычка)"')

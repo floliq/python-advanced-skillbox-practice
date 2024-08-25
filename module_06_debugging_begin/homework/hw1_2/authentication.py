@@ -18,11 +18,17 @@
 import getpass
 import hashlib
 import logging
+import re
 
 logger = logging.getLogger("password_checker")
 
 
 def is_strong_password(password: str) -> bool:
+    result = re.findall('\D{5,}', password.lower())
+    for word in result:
+        if word in list_of_words:
+            logger.info(f'Есть слово {word} в пароле')
+            return False
     return True
 
 
@@ -51,10 +57,13 @@ def input_and_check_password() -> bool:
 
 
 if __name__ == "__main__":
-    logging.basicConfig(level=logging.DEBUG)
+    logging.basicConfig(level=logging.INFO, filename='stderr.txt', format='%(asctime)s - %(levelname)s - %(message)s', datefmt='%I:%M:%S')
     logger.info("Вы пытаетесь аутентифицироваться в Skillbox")
     count_number: int = 3
     logger.info(f"У вас есть {count_number} попыток")
+
+    with (open('/usr/share/dict/words','r')) as words_file:
+        list_of_words = [line.replace('\n', '') for line in words_file if re.search('\D{5,}', line.replace('\n', ''))]
 
     while count_number > 0:
         if input_and_check_password():
