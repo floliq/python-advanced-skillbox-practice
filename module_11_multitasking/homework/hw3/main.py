@@ -4,10 +4,32 @@ import threading
 import time
 from typing import List
 
-TOTAL_TICKETS: int = 10
+TOTAL_TICKETS: int = 100
+AVAILABLE_TICKETS: int = 10
 
 logging.basicConfig(level=logging.INFO)
 logger: logging.Logger = logging.getLogger(__name__)
+
+
+class Director(threading.Thread):
+
+    def __init__(self, semaphore: threading.Semaphore) -> None:
+        super().__init__()
+        self.sem: threading.Semaphore = semaphore
+        logger.info('Director started work')
+
+    def run(self) -> None:
+        global TOTAL_TICKETS, AVAILABLE_TICKETS
+        while TOTAL_TICKETS:
+            if AVAILABLE_TICKETS < 4:
+                with self.sem:
+                    tickets = 10 - (AVAILABLE_TICKETS % 10)
+                    if tickets > TOTAL_TICKETS:
+                        tickets = TOTAL_TICKETS
+                    AVAILABLE_TICKETS += tickets
+                    TOTAL_TICKETS -= tickets
+                    logger.info(f'Director added {tickets} tickets, the total tickets is {TOTAL_TICKETS}')
+        logger.info('Director stop work, no tickets left')
 
 
 class Seller(threading.Thread):
@@ -37,7 +59,9 @@ class Seller(threading.Thread):
 
 def main() -> None:
     semaphore: threading.Semaphore = threading.Semaphore()
-    sellers: List[Seller] = []
+    director = Director(semaphore)
+    director.start()
+    sellers = [director]
     for _ in range(4):
         seller = Seller(semaphore)
         seller.start()
