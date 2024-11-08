@@ -21,6 +21,10 @@ def get_timestamp():
         result = requests.get('{}/{}'.format(URL,current_timestamp))
         if result.status_code == 200:
             logger.info(f'{current_timestamp} {result.text}')
+            # TODO Сейчас записи пишут в лог (в файл) каждый раз при поступлении новой записи, а это противоречит заданию.
+            #  Воркер пусть складывает всё в очередь (это специальный объект класса Queue из библиотеки multiproceccing). После
+            #  завершения работы всех воркеров надо ОДИН раз записать всё, что накоплено в очереди в файл лога.
+
         time.sleep(1)
 
 
