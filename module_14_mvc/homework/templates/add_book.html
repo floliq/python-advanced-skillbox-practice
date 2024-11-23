@@ -3,6 +3,19 @@
 {% block content %}
 <div class="form-style-10">
     <h1>Add new book!<span>Feel the fields and and new books to the DB!</span></h1>
+
+    {% if form.errors %}
+        <div class="error">
+            <ul>
+                {% for field, errors in form.errors.items() %}
+                    {% for error in errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
     <form action="/books/form" method="post">
         <div class="section"><span>1</span>Book title</div>
         <div class="inner-wrap">

@@ -140,3 +140,9 @@ table.customTable thead {
     margin-top: 10px;
     text-align: right;
 }
+
+.error {
+    color: red;
+    font-size: 0.9em;
+    margin-bottom: 10px;
+}
