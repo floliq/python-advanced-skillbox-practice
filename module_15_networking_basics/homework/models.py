@@ -2,18 +2,20 @@ import sqlite3
 from typing import List, Optional, Any
 
 
-DATA: List[dict] = [
-    {
-        "floor": 1,
-        "guest_num": 2,
-        "beds": 2,
-        "price": 2000
-    }
-]
+DATA: List[dict] = [{"floor": 1, "guest_num": 2, "beds": 2, "price": 2000}]
+
 
 class Room:
 
-    def __init__(self, id: int, floor: int, guest_num: int, beds: int, price: int, reserved: bool = False) -> None:
+    def __init__(
+        self,
+        id: int,
+        floor: int,
+        guest_num: int,
+        beds: int,
+        price: int,
+        reserved: bool = False,
+    ) -> None:
         self.id: int = id
         self.floor: int = floor
         self.guest_num: int = guest_num
@@ -28,7 +30,7 @@ class Room:
             "guestNum": self.guest_num,
             "beds": self.beds,
             "price": self.price,
-            "reserved": self.reserved
+            "reserved": self.reserved,
         }
 
 
@@ -59,7 +61,7 @@ def init_db(initial_records) -> None:
             cursor.executemany(
                 "INSERT INTO `table_rooms` (floor, guestNum, beds, price) VALUES (?, ?, ?, ?)",
                 [
-                    (item["floor"], item["guest_num"], item["beds"], item['price'])
+                    (item["floor"], item["guest_num"], item["beds"], item["price"])
                     for item in initial_records
                 ],
             )
@@ -75,7 +77,9 @@ def get_all_rooms() -> List[Room]:
 def get_room(room_id):
     with sqlite3.connect("table_rooms.db") as conn:
         cursor: sqlite3.Cursor = conn.cursor()
-        cursor.execute("SELECT * FROM `table_rooms` WHERE roomId = ? AND reserved = 0", (room_id,))
+        cursor.execute(
+            "SELECT * FROM `table_rooms` WHERE roomId = ? AND reserved = 0", (room_id,)
+        )
         row = cursor.fetchone()
         return Room(*row) if row else None
 
@@ -85,7 +89,7 @@ def add_room_to_db(floor, guest_num, beds, price):
         cursor: sqlite3.Cursor = conn.cursor()
         cursor.execute(
             "INSERT INTO `table_rooms` (floor, guestNum, beds, price) VALUES (?, ?, ?, ?)",
-            (floor, guest_num, beds, price)
+            (floor, guest_num, beds, price),
         )
         return cursor.lastrowid
 
@@ -94,6 +98,5 @@ def reserve_room_to_db(room_id):
     with sqlite3.connect("table_rooms.db") as conn:
         cursor: sqlite3.Cursor = conn.cursor()
         cursor.execute(
-            "UPDATE `table_rooms` SET reserved = 1 WHERE roomId = ?",
-            (room_id,)
+            "UPDATE `table_rooms` SET reserved = 1 WHERE roomId = ?", (room_id,)
         )
