@@ -1,11 +1,18 @@
 from flask import Flask, request, jsonify, abort
 
-from models import init_db, add_room_to_db, get_all_rooms, DATA, get_room, reserve_room_to_db
+from models import (
+    init_db,
+    add_room_to_db,
+    get_all_rooms,
+    DATA,
+    get_room,
+    reserve_room_to_db,
+)
 
 app: Flask = Flask(__name__)
 
 
-@app.route('/room')
+@app.route("/room")
 def get_rooms():
     try:
         rooms = get_all_rooms()
@@ -14,32 +21,45 @@ def get_rooms():
         return jsonify(error=str(err)), 500
 
 
-@app.route('/add-room', methods=['POST'])
+@app.route("/add-room", methods=["POST"])
 def add_room():
     data = request.json
-    required_fields = ['floor', 'guestNum', 'beds', 'price']
+    required_fields = ["floor", "guestNum", "beds", "price"]
     if not all(field in data for field in required_fields):
-        return jsonify("Missing required fields: 'floor', 'guestNum', 'beds', 'price'"), 400
+        return (
+            jsonify("Missing required fields: 'floor', 'guestNum', 'beds', 'price'"),
+            400,
+        )
     try:
-        floor = data['floor']
-        guest_num = data['guestNum']
-        beds = data['beds']
-        price = data['price']
+        floor = data["floor"]
+        guest_num = data["guestNum"]
+        beds = data["beds"]
+        price = data["price"]
         new_room_id = add_room_to_db(floor, guest_num, beds, price)
-        return jsonify(roomId=new_room_id, floor=floor, guestNum=guest_num, beds=beds, price=price, reserved=False), 201
+        return (
+            jsonify(
+                roomId=new_room_id,
+                floor=floor,
+                guestNum=guest_num,
+                beds=beds,
+                price=price,
+                reserved=False,
+            ),
+            201,
+        )
     except Exception as err:
         return jsonify(error=str(err)), 500
 
 
-@app.route('/booking', methods=['POST'])
+@app.route("/booking", methods=["POST"])
 def reserve_room():
     try:
         data = request.json
-        if 'roomId' not in data:
-            return jsonify('Missing roomId'), 400
-        room = get_room(data['roomId'])
+        if "roomId" not in data:
+            return jsonify("Missing roomId"), 400
+        room = get_room(data["roomId"])
         if not room:
-            return jsonify('Room is reserved or not found'), 409
+            return jsonify("Room is reserved or not found"), 409
         reserve_room_to_db(room.id)
         room.reserved = True
         return jsonify(room.to_dict()), 200
