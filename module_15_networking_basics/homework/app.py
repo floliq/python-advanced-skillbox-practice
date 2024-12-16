@@ -27,7 +27,7 @@ def add_room():
     required_fields = ["floor", "guestNum", "beds", "price"]
     if not all(field in data for field in required_fields):
         return (
-            jsonify("Missing required fields: 'floor', 'guestNum', 'beds', 'price'"),
+            jsonify(error="Missing required fields: 'floor', 'guestNum', 'beds', 'price'"),
             400,
         )
     try:
@@ -56,10 +56,10 @@ def reserve_room():
     try:
         data = request.json
         if "roomId" not in data:
-            return jsonify("Missing roomId"), 400
+            return jsonify(error="Missing roomId"), 400
         room = get_room(data["roomId"])
         if not room:
-            return jsonify("Room is reserved or not found"), 409
+            return jsonify(error="Room is reserved or not found"), 409
         reserve_room_to_db(room.id)
         room.reserved = True
         return jsonify(room.to_dict()), 200
