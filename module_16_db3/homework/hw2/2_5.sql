@@ -1,4 +1,2 @@
-SELECT DISTINCT c1.full_name, c2.full_name FROM 'customer' c1
-INNER JOIN 'customer' c2 on c1.city = c2.city
-INNER JOIN 'order' o on o.order_no = c1.customer_id
-WHERE o.manager_id = (SELECT manager_id from 'order' WHERE customer_id = c2.customer_id);
+SELECT DISTINCT c1.full_name AS customer1, c2.full_name AS customer2 FROM 'customer' c1
+INNER JOIN 'customer' c2 ON c1.city = c2.city AND c1.manager_id = c2.manager_id AND c1.customer_id < c2.customer_id;
