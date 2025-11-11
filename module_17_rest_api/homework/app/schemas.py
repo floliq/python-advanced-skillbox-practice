@@ -1,21 +1,43 @@
-from marshmallow import Schema, fields, validates, ValidationError, post_load
+from marshmallow import Schema, fields, validates, ValidationError
 
-from models import get_book_by_title, Book
+from models import get_book_by_title, get_author_by_id
 
 
 class BookSchema(Schema):
     id = fields.Int(dump_only=True)
     title = fields.Str(required=True)
-    author = fields.Str(required=True)
+    author = fields.Raw(required=True)
 
-    @validates('title')
-    def validate_title(self, title: str) -> None:
+    @validates("title")
+    def validate_title(self, title: str, **kwargs) -> None:
         if get_book_by_title(title) is not None:
             raise ValidationError(
                 'Book with title "{title}" already exists, '
-                'please use a different title.'.format(title=title)
+                "please use a different title.".format(title=title)
             )
 
-    @post_load
-    def create_book(self, data: dict) -> Book:
-        return Book(**data)
+    @validates("author")
+    def validate_author(self, author, **kwargs) -> None:
+        if isinstance(author, int):
+            if get_author_by_id(author) is None:
+                raise ValidationError(f"Author with id {author} does not exist")
+        elif isinstance(author, dict):
+            try:
+                author_schema.load(author)
+            except ValidationError as exc:
+                raise ValidationError(exc.messages)
+        else:
+            raise ValidationError(
+                "Author must be either an ID (integer) or an author object"
+            )
+
+
+class AuthorSchema(Schema):
+    id = fields.Int(dump_only=True)
+    first_name = fields.Str(required=True)
+    last_name = fields.Str(required=True)
+    middle_name = fields.Str(required=False)
+
+
+book_schema = BookSchema()
+author_schema = AuthorSchema()
