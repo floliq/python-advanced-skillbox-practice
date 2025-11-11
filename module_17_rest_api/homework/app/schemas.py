@@ -6,7 +6,7 @@ from models import get_book_by_title, get_author_by_id
 class BookSchema(Schema):
     id = fields.Int(dump_only=True)
     title = fields.Str(required=True)
-    author = fields.Raw(required=True)
+    author = fields.Raw(required=True)  # TODO есть ещё тип поля Nested для передачи вложенных схем, что было бы удобно тут использовать
 
     @validates("title")
     def validate_title(self, title: str, **kwargs) -> None:
