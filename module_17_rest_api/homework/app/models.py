@@ -20,9 +20,10 @@ AUTHORS_TABLE_NAME = "authors"
 
 
 @dataclass
-class Book:
-    title: str
-    author: int
+class Author:
+    first_name: str
+    last_name: str
+    middle_name: Optional[str] = None
     id: Optional[int] = None
 
     def __getitem__(self, item: str) -> Union[int, str]:
@@ -30,10 +31,9 @@ class Book:
 
 
 @dataclass
-class Author:
-    first_name: str
-    last_name: str
-    middle_name: Optional[str] = None
+class Book:
+    title: str
+    author: int | Author
     id: Optional[int] = None
 
     def __getitem__(self, item: str) -> Union[int, str]:
@@ -101,13 +101,24 @@ def init_db(initial_records: List) -> None:
 
 
 def _get_book_obj_from_row(row: tuple) -> Book:
-    return Book(id=row[0], title=row[1], author=row[2])
+    return Book(
+        id=row[0],
+        title=row[1],
+        author=Author(
+            id=row[2], first_name=row[3], last_name=row[4], middle_name=row[5]
+        ),
+    )
 
 
 def get_all_books() -> list[Book]:
     with sqlite3.connect(DATABASE_NAME) as conn:
         cursor = conn.cursor()
-        cursor.execute(f"SELECT * FROM `{BOOKS_TABLE_NAME}`")
+        cursor.execute(
+            f"SELECT b.id, b.title, a.id, a.first_name, a.last_name, a.middle_name "
+            f"FROM `{BOOKS_TABLE_NAME}` as b "
+            f"JOIN `{AUTHORS_TABLE_NAME}` as a "
+            f"ON a.id = b.author"
+        )
         all_books = cursor.fetchall()
         return [_get_book_obj_from_row(row) for row in all_books]
 
@@ -130,9 +141,10 @@ def get_book_by_id(book_id: int) -> Optional[Book]:
     with sqlite3.connect(DATABASE_NAME) as conn:
         cursor = conn.cursor()
         cursor.execute(
-            f"""
-            SELECT * FROM `{BOOKS_TABLE_NAME}` WHERE id = ?
-            """,
+            f"SELECT b.id, b.title, a.id, a.first_name, a.last_name, a.middle_name "
+            f"FROM `{BOOKS_TABLE_NAME}` as b "
+            f"JOIN `{AUTHORS_TABLE_NAME}` as a "
+            f"ON a.id = b.author WHERE b.id = ?",
             (book_id,),
         )
         book = cursor.fetchone()
@@ -171,9 +183,10 @@ def get_book_by_title(book_title: str) -> Optional[Book]:
     with sqlite3.connect(DATABASE_NAME) as conn:
         cursor = conn.cursor()
         cursor.execute(
-            f"""
-            SELECT * FROM `{BOOKS_TABLE_NAME}` WHERE title = ?
-            """,
+            f"SELECT b.id, b.title, a.id, a.first_name, a.last_name, a.middle_name "
+            f"FROM `{BOOKS_TABLE_NAME}` as b "
+            f"JOIN `{AUTHORS_TABLE_NAME}` as a "
+            f"ON a.id = b.author WHERE title = ?",
             (book_title,),
         )
         book = cursor.fetchone()

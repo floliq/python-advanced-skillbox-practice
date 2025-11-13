@@ -18,7 +18,7 @@ from models import (
     get_author_by_id,
     delete_author_by_id,
 )
-from schemas import book_schema, author_schema
+from schemas import book_schema, author_schema, book_update_schema
 
 app = Flask(__name__)
 api = Api(app)
@@ -31,7 +31,12 @@ class BookList(Resource):
     def post(self) -> tuple[dict, int]:
         data = request.json
         try:
-            validated_data = book_schema.load(data)
+            author = data.get("author", None)
+            if isinstance(author, int):
+                validated_data = book_update_schema.load(data)
+            else:
+                validated_data = book_schema.load(data)
+                author_schema.load(author)
         except ValidationError as exc:
             return exc.messages, 400
 
@@ -50,7 +55,7 @@ class BookList(Resource):
         book = Book(**validated_data)
         new_book = add_book(book)
 
-        return book_schema.dump(new_book), 201
+        return book_update_schema.dump(new_book), 201
 
 
 class BookDetail(Resource):
@@ -70,7 +75,7 @@ class BookDetail(Resource):
 
         data = request.json
         try:
-            validated_data = book_schema.load(data)
+            validated_data = book_update_schema.load(data)
         except ValidationError as exc:
             return exc.messages, 400
 
@@ -78,7 +83,7 @@ class BookDetail(Resource):
         book.author = validated_data["author"]
 
         update_book_by_id(id, book)
-        return book_schema.dump(book), 200
+        return book_update_schema.dump(book), 200
 
     def delete(self, id: int) -> tuple[dict, int]:
         book = get_book_by_id(id)

@@ -3,10 +3,17 @@ from marshmallow import Schema, fields, validates, ValidationError
 from models import get_book_by_title, get_author_by_id
 
 
+class AuthorSchema(Schema):
+    id = fields.Int(dump_only=True)
+    first_name = fields.Str(required=True)
+    last_name = fields.Str(required=True)
+    middle_name = fields.Str(required=False)
+
+
 class BookSchema(Schema):
     id = fields.Int(dump_only=True)
     title = fields.Str(required=True)
-    author = fields.Raw(required=True)  # TODO есть ещё тип поля Nested для передачи вложенных схем, что было бы удобно тут использовать
+    author = fields.Nested(AuthorSchema)
 
     @validates("title")
     def validate_title(self, title: str, **kwargs) -> None:
@@ -32,12 +39,10 @@ class BookSchema(Schema):
             )
 
 
-class AuthorSchema(Schema):
-    id = fields.Int(dump_only=True)
-    first_name = fields.Str(required=True)
-    last_name = fields.Str(required=True)
-    middle_name = fields.Str(required=False)
+class BookUpdateSchema(BookSchema):
+    author = fields.Int(required=True)
 
 
 book_schema = BookSchema()
+book_update_schema = BookUpdateSchema()
 author_schema = AuthorSchema()
