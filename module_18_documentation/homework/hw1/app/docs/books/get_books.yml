@@ -1,0 +1,11 @@
+tags:
+  - "books"
+summary: "Get all books"
+description: "Retrieve a list of all books"
+responses:
+  200:
+    description: "Successful operation"
+    schema:
+      type: "array"
+      items:
+        $ref: "#/definitions/Book"

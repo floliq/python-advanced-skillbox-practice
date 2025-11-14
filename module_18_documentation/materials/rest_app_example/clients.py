@@ -8,7 +8,7 @@ logging.basicConfig(level=logging.DEBUG)
 
 
 class BookClient:
-    URL: str = 'http://0.0.0.0:5000/api/books'
+    URL: str = "http://0.0.0.0:5000/api/books"
     TIMEOUT: int = 5
 
     def __init__(self):
@@ -23,13 +23,15 @@ class BookClient:
         if response.status_code == 201:
             return response.json()
         else:
-            raise ValueError('Wrong params. Response message: {}'.format(response.json()))
+            raise ValueError(
+                "Wrong params. Response message: {}".format(response.json())
+            )
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     client = BookClient()
     client.session.post(
         client.URL,
-        data=json.dumps({'title': '123', 'author': 'name'}),
-        headers={'content-type': 'application/json'}
+        data=json.dumps({"title": "123", "author": "name"}),
+        headers={"content-type": "application/json"},
     )

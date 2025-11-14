@@ -1,0 +1,25 @@
+tags:
+  - "books"
+summary: "Get book by ID"
+description: "Retrieve a specific book by its ID"
+parameters:
+  - name: "id"
+    in: "path"
+    required: true
+    type: "integer"
+    description: "Book ID"
+responses:
+  200:
+    description: "Successful operation"
+    schema:
+      $ref: "#/definitions/Book"
+  404:
+    description: "Book not found"
+    schema:
+      type: "object"
+      properties:
+        message:
+          type: "string"
+          example: "Book not found"
+      required:
+        - "message"

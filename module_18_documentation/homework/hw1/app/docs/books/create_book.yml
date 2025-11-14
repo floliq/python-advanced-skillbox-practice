@@ -1,0 +1,30 @@
+tags:
+  - "books"
+summary: "Create a new book"
+description: "Create a new book with author information. Author can be provided as ID (integer) or full author object."
+parameters:
+  - in: "body"
+    name: "body"
+    required: true
+    schema:
+      $ref: "#/definitions/Book"
+responses:
+  201:
+    description: "Book created successfully"
+    schema:
+      $ref: "#/definitions/Book"
+  400:
+    description: "Invalid input"
+    schema:
+      type: "object"
+      properties:
+        message:
+          type: "string"
+          example: "Book with title 'Example' already exists, please use a different title."
+        errors:
+          type: "object"
+          example:
+            title: ["Book with title 'Example' already exists"]
+            author: ["Author with id 999 does not exist"]
+      required:
+        - "message"

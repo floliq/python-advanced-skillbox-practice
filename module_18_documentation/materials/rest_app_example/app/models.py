@@ -3,13 +3,13 @@ from dataclasses import dataclass
 from typing import Optional, Union, List, Dict
 
 DATA = [
-    {'id': 0, 'title': 'A Byte of Python', 'author': 'Swaroop C. H.'},
-    {'id': 1, 'title': 'Moby-Dick; or, The Whale', 'author': 'Herman Melville'},
-    {'id': 3, 'title': 'War and Peace', 'author': 'Leo Tolstoy'},
+    {"id": 0, "title": "A Byte of Python", "author": "Swaroop C. H."},
+    {"id": 1, "title": "Moby-Dick; or, The Whale", "author": "Herman Melville"},
+    {"id": 3, "title": "War and Peace", "author": "Leo Tolstoy"},
 ]
 
-DATABASE_NAME = 'table_books.db'
-BOOKS_TABLE_NAME = 'books'
+DATABASE_NAME = "table_books.db"
+BOOKS_TABLE_NAME = "books"
 
 
 @dataclass
@@ -47,10 +47,7 @@ def init_db(initial_records: List[Dict]) -> None:
                 INSERT INTO `{BOOKS_TABLE_NAME}`
                 (title, author) VALUES (?, ?)
                 """,
-                [
-                    (item['title'], item['author'])
-                    for item in initial_records
-                ]
+                [(item["title"], item["author"]) for item in initial_records],
             )
 
 
@@ -61,7 +58,7 @@ def _get_book_obj_from_row(row: tuple) -> Book:
 def get_all_books() -> list[Book]:
     with sqlite3.connect(DATABASE_NAME) as conn:
         cursor = conn.cursor()
-        cursor.execute(f'SELECT * FROM `{BOOKS_TABLE_NAME}`')
+        cursor.execute(f"SELECT * FROM `{BOOKS_TABLE_NAME}`")
         all_books = cursor.fetchall()
         return [_get_book_obj_from_row(row) for row in all_books]
 
@@ -74,7 +71,7 @@ def add_book(book: Book) -> Book:
             INSERT INTO `{BOOKS_TABLE_NAME}` 
             (title, author) VALUES (?, ?)
             """,
-            (book.title, book.author)
+            (book.title, book.author),
         )
         book.id = cursor.lastrowid
         return book
@@ -87,7 +84,7 @@ def get_book_by_id(book_id: int) -> Optional[Book]:
             f"""
             SELECT * FROM `{BOOKS_TABLE_NAME}` WHERE id = ?
             """,
-            (book_id,)
+            (book_id,),
         )
         book = cursor.fetchone()
         if book:
@@ -103,7 +100,7 @@ def update_book_by_id(book: Book) -> None:
             SET title = ?, author = ?
             WHERE id = ?
             """,
-            (book.title, book.author, book.id)
+            (book.title, book.author, book.id),
         )
         conn.commit()
 
@@ -116,7 +113,7 @@ def delete_book_by_id(book_id: int) -> None:
             DELETE {BOOKS_TABLE_NAME}
             WHERE id = ?
             """,
-            (book_id,)
+            (book_id,),
         )
         conn.commit()
 
@@ -128,7 +125,7 @@ def get_book_by_title(book_title: str) -> Optional[Book]:
             f"""
             SELECT * FROM `{BOOKS_TABLE_NAME}` WHERE title = ?
             """,
-            (book_title,)
+            (book_title,),
         )
         book = cursor.fetchone()
         if book:

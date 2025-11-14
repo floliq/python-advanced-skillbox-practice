@@ -1,0 +1,23 @@
+tags:
+  - "books"
+summary: "Delete book by ID"
+description: "Delete a specific book by its ID"
+parameters:
+  - name: "id"
+    in: "path"
+    required: true
+    type: "integer"
+    description: "Book ID"
+responses:
+  204:
+    description: "Book deleted successfully"
+  404:
+    description: "Book not found"
+    schema:
+      type: "object"
+      properties:
+        message:
+          type: "string"
+          example: "Book not found"
+      required:
+        - "message"
