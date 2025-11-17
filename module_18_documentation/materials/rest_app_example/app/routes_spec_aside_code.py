@@ -34,9 +34,9 @@ class BookList(Resource):
         return schema.dump(book), 201
 
 
-swagger = Swagger(app, template_file='../swagger.json')
-api.add_resource(BookList, '/api/books')
+swagger = Swagger(app, template_file="../swagger.json")
+api.add_resource(BookList, "/api/books")
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     init_db(initial_records=DATA)
-    app.run('0.0.0.0', debug=True)
+    app.run("0.0.0.0", debug=True)
