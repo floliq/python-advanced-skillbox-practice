@@ -99,7 +99,18 @@ def get_all_books():
 @app.route("/books/debtors", methods=["GET"])
 def get_debtors():
     two_weeks_ago_date = datetime.now() - timedelta(days=14)
-
+    # TODO Не задумывались, почему бы не использовать в запросе гибридное свойство? Пробовали его применить?
+    #  Чтобы в запросе использовать гибридное свойство (с целью получить все данные не прибегая к python, а просто
+    #  одним запросом) и нужно добавить в модель ReceivingBook и так называемое "выражение" (expression) - см. пример
+    #  кода выражения (возможно он не согласован с вашим проектом - это просто пример, а не готовый код)
+    #     @count_date_with_book.expression
+    #     def count_date_with_book(cls):
+    #         """Количество дней, которое читатель держит/держал книгу у себя"""
+    #         end_date = sqlalchemy.case(
+    #             (cls.date_of_return != None, cls.date_of_return),
+    #             else_=sqlalchemy.func.now()
+    #         )
+    #         return sqlalchemy.func.julianday(end_date) - sqlalchemy.func.julianday(cls.date_of_issue)
     debtors_records = (
         session.query(ReceivingBook)
         .filter(
@@ -108,6 +119,7 @@ def get_debtors():
         )
         .all()
     )
+    # TODO удобно джойнить две таблицы, чтобы получить все данные одним запросом
 
     debtors_list = []
     for record in debtors_records:
@@ -126,6 +138,7 @@ def get_debtors():
                     "book_name": book.name,
                     "date_of_issue": record.date_of_issue.isoformat(),
                     "days_with_book": record.count_date_with_book,
+                    "date_of_return": record.date_of_return,
                 }
             )
 
