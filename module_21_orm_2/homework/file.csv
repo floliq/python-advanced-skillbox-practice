@@ -1,0 +1,6 @@
+name;surname;phone;email;average_score;scholarship
+Иван;Иванов;+79161234567;ivanov@mail.ru;4.5;true
+Мария;Петрова;+79162345678;petrova@mail.ru;4.2;true
+Алексей;Сидоров;+79163456789;sidorov@mail.ru;3.8;false
+Елена;Козлова;+79164567890;kozlova@mail.ru;4.7;true
+Дмитрий;Николаев;+79165678901;nikolaev@mail.ru;3.5;false
