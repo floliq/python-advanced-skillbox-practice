@@ -10,6 +10,11 @@ OUT_PATH = Path(__file__).parent / "cats"
 OUT_PATH.mkdir(exist_ok=True, parents=True)
 OUT_PATH = OUT_PATH.absolute()
 
+# TODO Бывает так, что API сервиса ограничивает частоту запросов, тогда часть ответов могут приходить с кодом 429,
+#  коды ответа, поэтому, надо всегда проверять. Для ограничения частоты запросов можно использовать Semaphore.
+#  Аналогично и с задачей 2, только для процессов и потоков можно вводить ограничения количеством самих процессов
+#  и потоков (указывать конкретное количество потоков и процессов в pool-ах)
+
 
 async def get_cat(client: aiohttp.ClientSession, idx: int) -> bytes:
     async with client.get(URL) as response:

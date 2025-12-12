@@ -22,7 +22,7 @@ def download_cat(id: int):
 
 def get_all_cats():
     threads = []
-
+    # TODO для потоков есть ThreadPool из библиотеке multiprocessing
     for i in range(CATS_WE_WANT):
         thread = threading.Thread(target=download_cat, args=(i,))
         threads.append(thread)
